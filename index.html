@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tamil Sentiment Analysis Tool</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 400px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Tamil Sentiment Analyzer</h2>
+
+<textarea id="textInput" placeholder="தமிழ் கருத்தை உள்ளிடவும்..."></textarea>
+
+<button onclick="analyzeSentiment()">Analyze Sentiment</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function analyzeSentiment() {
+
+    const text = document.getElementById("textInput").value.trim();
+
+    if (text === "") {
+        document.getElementById("result").innerHTML = "Please enter text";
+        return;
+    }
+
+    // Tamil positive words
+    const positiveWords = [
+        "நன்று","அருமை","சூப்பர்","மிக நல்ல","மகிழ்ச்சி",
+        "அற்புதம்","பிடித்தது","சிறப்பு","ரொம்ப நல்ல"
+    ];
+
+    // Tamil negative words
+    const negativeWords = [
+        "மோசம்","கெட்டது","போரிங்","வெறுப்பு",
+        "தவறு","பிடிக்கவில்லை","மிக மோசம்"
+    ];
+
+    let score = 0;
+
+    positiveWords.forEach(word => {
+        if (text.includes(word)) score++;
+    });
+
+    negativeWords.forEach(word => {
+        if (text.includes(word)) score--;
+    });
+
+    let sentiment = "";
+    let color = "";
+
+    if (score > 0) {
+        sentiment = "Positive 😊";
+        color = "green";
+    }
+    else if (score < 0) {
+        sentiment = "Negative 😡";
+        color = "red";
+    }
+    else {
+        sentiment = "Neutral 😐";
+        color = "orange";
+    }
+
+    const resultBox = document.getElementById("result");
+    resultBox.innerHTML = sentiment;
+    resultBox.style.color = color;
+}
+</script>
+
+</body>
+</html>
